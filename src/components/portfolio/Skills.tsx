@@ -48,7 +48,7 @@ export function Skills() {
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-[#111111] p-6 shadow-card">
+          <div className="w-full rounded-xl border border-border bg-[#111111] p-6 shadow-card md:col-span-2">
             <h3 className="text-lg font-semibold text-card-foreground">
               Skills
             </h3>
