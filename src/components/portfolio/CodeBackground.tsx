@@ -17,16 +17,12 @@ export function CodeBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.10) 0%, transparent 45%), radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.06) 0%, transparent 35%)",
-        }}
+        className="portfolio-ambient absolute inset-0"
       />
       {codeSymbols.map((item, index) => (
         <span
           key={index}
-          className={`absolute font-mono font-semibold text-orange-500 ${item.size} ${item.opacity} select-none`}
+          className={`absolute font-mono font-semibold text-primary ${item.size} ${item.opacity} select-none`}
           style={{ top: item.top, left: item.left }}
         >
           {item.symbol}

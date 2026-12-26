@@ -39,7 +39,7 @@ export function Contact() {
           Let&apos;s work together.
         </p>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {contacts.map((contact) => {
             const Icon = contact.icon;
             return (
@@ -48,15 +48,15 @@ export function Contact() {
                 href={contact.href}
                 target={contact.href.startsWith("http") ? "_blank" : undefined}
                 rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="rounded-xl border border-border bg-card p-5 shadow-card hover:bg-accent"
+                className="contact-card rounded-xl border border-border bg-card p-5 shadow-card hover:bg-accent"
               >
                 <div className="flex items-center gap-3">
-                  <Icon className="h-5 w-5 text-muted-foreground" />
-                  <div>
+                  <Icon className="h-5 w-5 shrink-0 text-primary" />
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-muted-foreground">
                       {contact.label}
                     </p>
-                    <p className="text-sm font-semibold text-card-foreground">
+                    <p className="break-words text-sm font-semibold text-card-foreground">
                       {contact.value}
                     </p>
                   </div>

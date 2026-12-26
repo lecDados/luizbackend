@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { HeroIntro } from "@/components/portfolio/HeroIntro";
 
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/")({
 function Portfolio() {
   return (
     <div className="portfolio-page relative isolate min-h-screen bg-background text-foreground">
+      <Nav />
       <CodeBackground />
       <FlowLines />
       <main className="relative z-10">

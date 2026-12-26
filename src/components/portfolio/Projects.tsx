@@ -77,64 +77,26 @@ function CardCarousel({
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const blue = project.accent === "blue";
-  const yellow = project.accent === "yellow";
-
   return (
-    <article
-      className={`grid overflow-hidden rounded-xl border shadow-card md:grid-cols-[3fr_2fr] ${
-        yellow ? "border-transparent bg-project-yellow text-project-yellow-foreground" : blue
-          ? "border-transparent bg-project-blue"
-          : "border-border bg-card"
-      }`}
-    >
+    <article className="project-card grid overflow-hidden rounded-xl border border-border bg-card shadow-card md:grid-cols-[3fr_2fr]">
       <CardCarousel
         images={project.images}
         title={project.title}
       />
 
       <div className="flex min-w-0 flex-col justify-center gap-2 p-5 md:p-6">
-        <h4
-          className={`text-lg font-semibold ${
-            yellow ? "text-project-yellow-foreground" : blue ? "text-project-blue-foreground" : "text-card-foreground"
-          }`}
-        >
-          {project.title}
-        </h4>
-        <p
-          className={`text-sm font-medium ${
-            yellow ? "text-project-yellow-muted" : blue ? "text-project-blue-muted" : "text-project-highlight"
-          }`}
-        >
-          {project.subtitle}
-        </p>
-        <p
-          className={`mt-1 text-sm leading-relaxed ${
-            yellow ? "text-project-yellow-muted" : blue ? "text-project-blue-foreground/85" : "text-muted-foreground"
-          }`}
-        >
-          {project.description}
-        </p>
-        <ul className="mt-2 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                yellow ? "border-transparent bg-project-yellow-tag text-project-yellow-foreground" : blue
-                  ? "border-project-blue-muted/30 bg-project-blue-muted/10 text-project-blue-foreground"
-                  : "border-border bg-secondary text-muted-foreground"
-              }`}
-            >
-              {tag}
-            </li>
-          ))}
+        <h4 className="text-xl font-semibold text-card-foreground">{project.title}</h4>
+        <p className="text-sm font-medium text-primary">{project.subtitle}</p>
+        <p className="mt-2 text-sm leading-7 text-muted-foreground">{project.description}</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {project.tags.map((tag) => <li key={tag} className="rounded-md border border-border bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground">{tag}</li>)}
         </ul>
         {project.link && (
           <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex w-fit items-center justify-center gap-2 rounded-full bg-blue-500/90 px-5 py-2 text-sm font-semibold text-white shadow-card transition-colors hover:bg-blue-500"
+            className="portfolio-button mt-4 w-fit"
           >
             <Github className="h-4 w-4" aria-hidden />
             Ver no GitHub
@@ -153,7 +115,7 @@ export function Projects() {
         <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
           Projetos
         </h2>
-        <div className="mt-3 h-1 w-12 rounded-full bg-orange-500/70" />
+        <div className="mt-3 h-1 w-12 rounded-full bg-primary" />
         <p className="mt-4 text-muted-foreground">
           Alguns dos projetos que desenvolvi.
         </p>
@@ -169,8 +131,8 @@ export function Projects() {
                 {group.online && (
                   <span className="flex items-center gap-1.5 rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                     <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-status opacity-60" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-status" />
                     </span>
                     Online
                   </span>

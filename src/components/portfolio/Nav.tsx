@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const sections = [
   { id: "hero", label: "Home" },
   
+  { id: "projects", label: "Projetos" },
   { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
@@ -25,7 +26,7 @@ export function Nav() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background">
-      <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex max-w-[1160px] items-center justify-between px-6 py-4">
         <button
           onClick={() => scrollTo("hero")}
           className="text-lg font-semibold tracking-tight text-foreground"
@@ -38,14 +39,15 @@ export function Nav() {
             <button
               key={section.id}
               onClick={() => scrollTo(section.id)}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-orange-400"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
             >
               {section.label}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-3">
+          <a href="#contact" className="portfolio-button nav-cta">Fale comigo <ArrowUpRight size={14} /></a>
           <button
             className="rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-foreground md:hidden"
             onClick={() => setOpen((prev) => !prev)}

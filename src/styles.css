@@ -275,3 +275,85 @@ a[href*="lovable.dev/projects"] {
   stroke-width: 1.2;
 }
 .portfolio-page > footer { z-index: 10; }
+/* Navy reference palette: semantic tokens shared across all sections. */
+:root, .dark {
+  --background: oklch(from #050816 l c h);
+  --foreground: oklch(0.97 0.004 270);
+  --card: oklch(0.18 0.032 271);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.68 0.21 285);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.21 0.037 271);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.74 0.023 270);
+  --accent: oklch(0.25 0.05 275);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.31 0.038 270 / 0.65);
+  --input: var(--border);
+  --ring: var(--primary);
+  --project-highlight: var(--primary);
+  --footer-surface: oklch(0.125 0.025 271);
+  --footer-edge: var(--border);
+  --footer-muted: var(--muted-foreground);
+  --code-string: oklch(0.79 0.12 175);
+  --status: oklch(0.77 0.16 155);
+  --terminal-red: oklch(0.69 0.19 25);
+  --terminal-yellow: oklch(0.84 0.15 85);
+  --gradient-primary: linear-gradient(110deg, #4F6BFF, #8B5CF6);
+  --gradient-subtle: linear-gradient(125deg, oklch(0.24 0.065 274), oklch(0.22 0.06 295));
+  --flow-strand: oklch(0.57 0.2 275 / 0.10);
+  --flow-accent: oklch(0.65 0.2 290 / 0.20);
+  --flow-secondary: oklch(0.60 0.20 285 / 0.12);
+  --flow-tertiary: oklch(0.62 0.19 300 / 0.12);
+}
+@theme inline {
+  --color-code-string: var(--code-string);
+  --color-status: var(--status);
+  --color-terminal-red: var(--terminal-red);
+  --color-terminal-yellow: var(--terminal-yellow);
+}
+.portfolio-container { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: 24px; }
+.portfolio-page section:not(#hero) { padding-block: 72px; }
+.portfolio-page section > div.mx-auto { max-width: 1160px; }
+.portfolio-page section:not(#hero) > div > h2 { font-size: 30px; letter-spacing: -0.035em; }
+.section-eyebrow { color: var(--primary); font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+.gradient-text { background: var(--gradient-primary); background-clip: text; color: transparent; }
+.portfolio-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 6px; padding: 12px 20px; background: var(--gradient-primary); color: var(--primary-foreground); font-size: 13px; font-weight: 600; line-height: 1.4; transition: transform 180ms, box-shadow 180ms; }
+.portfolio-button:hover { transform: translateY(-2px); box-shadow: 0 6px 24px color-mix(in oklab, var(--primary) 20%, transparent); }
+.portfolio-button-outline { background: transparent; border-color: var(--border); color: var(--foreground); }
+.portfolio-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.nav-cta { padding: 9px 15px; font-size: 12px; }
+.intro-section { padding-top: 150px; padding-bottom: 36px; }
+.intro-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 48px; align-items: center; }
+.profile-stage { position: relative; min-width: 0; height: 440px; isolation: isolate; }
+.profile-circle { position: absolute; width: 365px; height: 365px; border-radius: 50%; background: var(--gradient-primary); top: 26px; left: 24px; opacity: 0.9; }
+.hero-profile { position: absolute; width: 340px; height: 400px; top: 0; left: 35px; object-fit: cover; object-position: center top; border-radius: 160px 160px 20px 20px; box-shadow: 0 22px 40px color-mix(in oklab, var(--background) 65%, transparent); }
+.hero-code-card { position: absolute; right: -5px; bottom: 0; width: 235px; padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 18px 45px color-mix(in oklab, var(--background) 75%, transparent); transform: rotate(2deg); }
+.intro-bottom { display: flex; align-items: center; gap: 40px; margin-top: 60px; padding-top: 25px; border-top: 1px solid var(--border); }
+.skill-tile { display: flex; align-items: center; gap: 12px; min-width: 0; border: 1px solid var(--border); border-radius: 7px; padding: 15px 12px; background: var(--background); color: var(--foreground); font-size: 12px; }
+.skill-tile span { overflow-wrap: anywhere; }
+.project-card, .contact-card { transition: transform 200ms, border-color 200ms, box-shadow 200ms; }
+.project-card:hover, .contact-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 14px 40px color-mix(in oklab, var(--primary) 8%, transparent); }
+.portfolio-ambient { background: radial-gradient(ellipse at 80% 10%, color-mix(in oklab, var(--primary) 7%, transparent), transparent 45%); }
+#skills, #contact { background: color-mix(in oklab, var(--card) 40%, transparent); border-block: 1px solid var(--border); }
+@media (max-width: 767px) {
+  .intro-section { padding-top: 115px; }
+  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .profile-stage { width: 100%; max-width: 400px; margin-inline: auto; height: 425px; }
+  .profile-circle { width: 290px; height: 290px; left: 15px; }
+  .hero-profile { width: 270px; height: 325px; left: 25px; }
+  .hero-code-card { width: 215px; right: 0; }
+  .intro-bottom { gap: 15px; margin-top: 35px; align-items: flex-end; }
+  .intro-bottom > div { width: 100px; }
+  .portfolio-page section:not(#hero) { padding-block: 48px; }
+  .skill-tile { flex-direction: column; align-items: flex-start; padding: 12px 8px; gap: 9px; font-size: 10px; }
+  #skills > div > div > div { padding: 18px; }
+  .nav-cta { padding: 8px 10px; font-size: 11px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

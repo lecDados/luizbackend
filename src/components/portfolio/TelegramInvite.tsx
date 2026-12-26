@@ -8,7 +8,7 @@ export function TelegramInvite() {
                 href={BOT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit max-w-full items-center justify-center gap-2 rounded-full bg-invite-accent px-5 py-2 text-sm font-semibold text-invite-accent-foreground shadow-card transition-opacity hover:opacity-90"
+                className="portfolio-button portfolio-button-outline w-fit max-w-full"
               >
                 <Send className="h-4 w-4 shrink-0" aria-hidden />
                 Abrir chat no Telegram
