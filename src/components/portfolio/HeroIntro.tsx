@@ -1,6 +1,5 @@
 import { ArrowUpRight, Braces, Database, GitBranch, Server, Workflow } from "lucide-react";
 import profilePhoto from "@/assets/perfil.png.asset.json";
-import phoneMockup from "@/assets/smartphone-google-site.png";
 
 const technologies = [
   { label: "Node.js", icon: Server },
@@ -42,12 +41,9 @@ export function HeroIntro() {
           </div>
         </div>
         <div className="intro-bottom">
-          <dl className="grid flex-1 gap-5 sm:grid-cols-3">
+          <dl data-flow-origin className="grid flex-1 gap-5 sm:grid-cols-3">
             {[{ k: "APIs & Backend", v: "Node.js, Express, MongoDB, MySQL" }, { k: "Automação", v: "Integrações, rotinas e webhooks" }, { k: "Agentes-AI", v: "Assistentes conectados aos seus dados" }].map((item) => <div key={item.k} className="border-l border-primary/40 pl-4"><dt className="text-xs font-semibold">{item.k}</dt><dd className="mt-2 text-xs leading-5 text-muted-foreground">{item.v}</dd></div>)}
           </dl>
-          <div data-flow-origin className="relative h-24 w-40 shrink-0">
-            <img src={phoneMockup} alt="Smartphone mostrando o mesmo site com a logo do Google" width={768} height={1536} className="absolute -right-1 bottom-0 h-20 w-auto object-contain" />
-          </div>
         </div>
       </div>
     </section>
