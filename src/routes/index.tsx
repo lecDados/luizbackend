@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/portfolio/Hero";
-import { Solutions } from "@/components/portfolio/Solutions";
 
 import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
@@ -41,7 +40,6 @@ function Portfolio() {
       <FlowLines />
       <main className="relative z-10">
         <Hero />
-        <Solutions />
         <Projects />
         <Skills />
         <Contact />
