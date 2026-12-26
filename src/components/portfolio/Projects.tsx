@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TelegramInvite } from "@/components/portfolio/TelegramInvite";
 import apiAuthTelegramAsset from "@/assets/api-auth-telegram.png.asset.json";
 import apiAuthSite1Asset from "@/assets/api-auth-site-1.png.asset.json";
 import apiAuthSite2Asset from "@/assets/api-auth-site-2.png.asset.json";
@@ -140,6 +141,7 @@ function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
       </div>
+      <TelegramInvite />
     </article>
   );
 }
