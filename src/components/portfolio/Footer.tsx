@@ -18,7 +18,7 @@ const rows = [
     items: [
       { label: "Docker", size: "text-3xl md:text-5xl", color: "text-primary" },
       { label: "JWT", size: "text-lg md:text-2xl", color: "text-primary" },
-      { label: "REST APIs", size: "text-2xl md:text-4xl", color: "text-primary" },
+      { label: "APIs REST", size: "text-2xl md:text-4xl", color: "text-primary" },
       { label: "Git", size: "text-xl md:text-3xl", color: "text-primary" },
       { label: "GitHub", size: "text-2xl md:text-4xl", color: "text-primary" },
     ],
@@ -31,17 +31,17 @@ const rows = [
       { label: "HTML 5", size: "text-2xl md:text-4xl", color: "text-primary" },
       { label: "CSS 3", size: "text-lg md:text-2xl", color: "text-primary" },
       { label: "Jest", size: "text-3xl md:text-5xl", color: "text-primary" },
-      { label: "Clean Architecture", size: "text-xl md:text-3xl", color: "text-primary" },
+      { label: "Arquitetura limpa", size: "text-xl md:text-3xl", color: "text-primary" },
     ],
   },
   {
     direction: "right" as const,
     duration: "44s",
     items: [
-      { label: "Scalable APIs", size: "text-2xl md:text-4xl", color: "text-primary" },
-      { label: "Auth Systems", size: "text-lg md:text-2xl", color: "text-primary" },
-      { label: "Databases", size: "text-3xl md:text-5xl", color: "text-primary" },
-      { label: "Testing", size: "text-xl md:text-3xl", color: "text-primary" },
+      { label: "APIs escaláveis", size: "text-2xl md:text-4xl", color: "text-primary" },
+      { label: "Sistemas de autenticação", size: "text-lg md:text-2xl", color: "text-primary" },
+      { label: "Bancos de dados", size: "text-3xl md:text-5xl", color: "text-primary" },
+      { label: "Testes", size: "text-xl md:text-3xl", color: "text-primary" },
       { label: "CI / CD", size: "text-2xl md:text-4xl", color: "text-primary" },
     ],
   },
@@ -105,9 +105,9 @@ export function Footer() {
       <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="w-full rounded-xl bg-footer-surface px-5 py-4 shadow-card sm:w-auto">
           <p className="text-xl font-semibold tracking-tight text-foreground">Luiz Eduardo</p>
-          <p className="text-sm font-medium text-project-highlight">Backend Developer</p>
+          <p className="text-sm font-medium text-project-highlight">Desenvolvedor back-end</p>
           <p className="mt-4 text-xs text-footer-muted">
-            Designed and developed by Luiz Eduardo.
+            Criado e desenvolvido por Luiz Eduardo.
           </p>
         </div>
         <button

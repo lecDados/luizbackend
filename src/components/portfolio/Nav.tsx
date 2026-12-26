@@ -2,12 +2,12 @@ import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const sections = [
-  { id: "hero", label: "Home" },
+  { id: "hero", label: "Início" },
   
   { id: "projects", label: "Projetos" },
-  { id: "skills", label: "Skills" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: "skills", label: "Habilidades" },
+  { id: "about", label: "Sobre mim" },
+  { id: "contact", label: "Contato" },
 ];
 
 export function Nav() {
@@ -51,7 +51,7 @@ export function Nav() {
           <button
             className="rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-foreground md:hidden"
             onClick={() => setOpen((prev) => !prev)}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

@@ -15,20 +15,20 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Luiz Eduardo | Backend Developer" },
+      { title: "Luiz Eduardo Cardoso Pequeno | Desenvolvedor back-end" },
       {
         name: "description",
         content:
-          "Backend developer portfolio of Luiz Eduardo, focused on scalable APIs, authentication systems, databases, and clean software architecture.",
+          "Portfólio de Luiz Eduardo Cardoso Pequeno, desenvolvedor back-end com foco em APIs escaláveis, sistemas de autenticação, bancos de dados e arquitetura de software limpa.",
       },
       {
         property: "og:title",
-        content: "Luiz Eduardo | Backend Developer",
+        content: "Luiz Eduardo Cardoso Pequeno | Desenvolvedor back-end",
       },
       {
         property: "og:description",
         content:
-          "Backend developer focused on scalable APIs, authentication systems, databases, and clean software architecture.",
+          "Desenvolvedor back-end com foco em APIs escaláveis, sistemas de autenticação, bancos de dados e arquitetura de software limpa.",
       },
     ],
   }),

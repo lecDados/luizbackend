@@ -7,9 +7,9 @@ import awsCertLogo from "@/assets/aws-cert-logo.png.asset.json";
 const backendSkills = [
   "Node.js",
   "Express",
-  "REST APIs",
-  "JWT Authentication",
-  "Zod Validation",
+  "APIs REST",
+  "Autenticação JWT",
+  "Validação com Zod",
   "Docker",
   "MongoDB",
   "MySQL",
@@ -26,13 +26,13 @@ const frontendSkills = ["HTML 5", "CSS 3", "JavaScript", "React"];
 
 
 const aiTools = [
-  "Experience using AI tools to speed up software development",
-  "Prompt Engineering",
+  "Experiência com ferramentas de IA para acelerar o desenvolvimento de software",
+  "Engenharia de prompts",
   "Lovable",
-  "Backend integration with Supabase",
-  "Authentication flows",
-  "Payment integrations using extensions and APIs",
-  "Workflow automation",
+  "Integração de back-end com Supabase",
+  "Fluxos de autenticação",
+  "Integrações de pagamento com extensões e APIs",
+  "Automação de fluxos de trabalho",
 ];
 
 function SkillIcon({ skill }: { skill: string }) {
@@ -45,17 +45,17 @@ export function Skills() {
     <section id="skills" className="px-6 py-20">
       <div className="mx-auto max-w-[1200px]">
         <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          Skills
+          Habilidades
         </h2>
         <div className="mt-3 h-1 w-12 rounded-full bg-primary" />
         <p className="mt-4 text-muted-foreground">
-          Technologies and tools I work with.
+          Tecnologias e ferramentas com as quais trabalho.
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="w-full rounded-xl border border-border bg-card p-6 shadow-card md:col-span-2">
             <h3 className="text-lg font-semibold text-card-foreground">
-              Skills
+              Habilidades
             </h3>
             <div className="mt-4 grid gap-6">
               <div>
@@ -100,7 +100,7 @@ export function Skills() {
                 style={{ backgroundImage: "var(--gradient-subtle)" }}
               >
                 <h3 className="text-sm font-semibold text-foreground">
-                  VMs &amp; Cloud
+                  VMs e nuvem
                 </h3>
                 <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                   <li>AWS</li>
@@ -140,7 +140,7 @@ export function Skills() {
                       title={badge.name}
                     >
                       {badge.img ? (
-                        <img src={badge.img} alt={`${badge.name} logo`} className="h-full w-full object-cover" loading="lazy" />
+                        <img src={badge.img} alt={`Logo de ${badge.name}`} className="h-full w-full object-cover" loading="lazy" />
                       ) : (
                         <Trophy className="h-5 w-5 text-primary" aria-hidden />
                       )}
@@ -171,7 +171,7 @@ export function Skills() {
               className="mb-3 h-10 w-10 rounded-lg object-cover"
             />
             <h3 className="text-lg font-semibold text-card-foreground">
-              Artificial Intelligence Tools
+              Ferramentas de inteligência artificial
             </h3>
             <ul className="mt-4 grid gap-3 text-sm text-muted-foreground md:grid-cols-3">
               {aiTools.map((tool) => (

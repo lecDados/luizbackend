@@ -2,7 +2,7 @@ import { Mail, Linkedin, Github, Phone } from "lucide-react";
 
 const contacts = [
   {
-    label: "Phone",
+    label: "Telefone",
     value: "+55 (17) 99220-0392",
     href: "tel:+5517992200392",
     icon: Phone,
@@ -15,7 +15,7 @@ const contacts = [
   },
   {
     label: "LinkedIn",
-    value: "LinkedIn Profile",
+    value: "Perfil no LinkedIn",
     href: "https://www.linkedin.com/in/luiz-eduardo-4a6207384/",
     icon: Linkedin,
   },
@@ -32,11 +32,11 @@ export function Contact() {
     <section id="contact" className="px-6 py-20">
       <div className="mx-auto max-w-[1200px]">
         <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          Contact
+          Contato
         </h2>
         <div className="mt-3 h-1 w-12 rounded-full bg-orange-500/70" />
         <p className="mt-4 text-muted-foreground">
-          Let&apos;s work together.
+          Vamos trabalhar juntos.
         </p>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
