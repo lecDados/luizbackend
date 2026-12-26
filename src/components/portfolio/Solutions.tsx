@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ToolsCard } from "./ToolsCard";
 import {
   Bot,
   BarChart3,
@@ -64,7 +65,8 @@ export function Solutions() {
 
   return (
     <section id="solucoes" className="px-6 py-16">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto grid max-w-[1200px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
+        <div className="min-w-0">
         <div className="relative h-[220px] w-full overflow-hidden sm:h-[240px] md:h-[260px]">
           <AnimatePresence initial={false}>
             <motion.div
@@ -133,6 +135,8 @@ export function Solutions() {
             Contato
           </button>
         </div>
+        </div>
+        <ToolsCard />
       </div>
     </section>
   );
