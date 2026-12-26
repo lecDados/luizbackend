@@ -140,8 +140,8 @@ function ProjectCard({ project }: { project: Project }) {
             Ver no GitHub
           </a>
         )}
+        <TelegramInvite />
       </div>
-      <TelegramInvite />
     </article>
   );
 }
