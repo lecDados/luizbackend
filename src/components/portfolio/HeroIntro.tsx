@@ -31,7 +31,7 @@ export function HeroIntro() {
   }, []);
 
   return (
-    <section className="flex min-h-[100svh] w-full flex-col border-b border-border pt-16 pb-10 md:pb-24">
+    <section id="hero" className="flex min-h-[100svh] w-full flex-col border-b border-border pt-16 pb-10 md:pb-24">
       <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-6 md:justify-center md:py-12">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-orange-400">
           Backend &amp; Automação
