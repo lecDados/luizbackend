@@ -1,13 +1,4 @@
-import { ArrowUpRight, Braces, Database, GitBranch, Server, Workflow } from "lucide-react";
-import profilePhoto from "@/assets/perfil.png.asset.json";
-
-const technologies = [
-  { label: "Node.js", icon: Server },
-  { label: "JavaScript", icon: Braces },
-  { label: "Express", icon: Workflow },
-  { label: "MySQL", icon: Database },
-  { label: "Git", icon: GitBranch },
-];
+import { ArrowUpRight } from "lucide-react";
 
 export function HeroIntro() {
   return (
@@ -27,13 +18,8 @@ export function HeroIntro() {
               <a href="#projects" className="portfolio-button">Ver projetos <ArrowUpRight size={16} /></a>
               <a href="#contact" className="portfolio-button portfolio-button-outline">Falar comigo <ArrowUpRight size={16} /></a>
             </div>
-            <div className="mt-9 flex flex-wrap items-center gap-5" aria-label="Tecnologias">
-              {technologies.map(({ label, icon: Icon }) => <div key={label} className="flex flex-col items-center gap-2 text-muted-foreground"><Icon className="h-7 w-7 text-primary" strokeWidth={1.5} /><span className="font-mono text-[10px]">{label}</span></div>)}
-            </div>
           </div>
           <div className="profile-stage">
-            <div className="profile-circle" aria-hidden="true" />
-            <img src={profilePhoto.url} alt="Foto de perfil de Luiz Eduardo" width={520} height={600} fetchPriority="high" className="hero-profile" />
             <div className="hero-code-card">
               <div className="mb-4 flex items-center justify-between border-b border-border pb-3 text-[10px] text-muted-foreground"><span>&lt;/&gt; Desenvolvedor back-end</span><span className="h-1.5 w-1.5 rounded-full bg-primary" /></div>
               <pre className="text-[11px] leading-6"><span className="text-primary">const</span>{" desenvolvedor = {\n  nome: "}<span className="text-code-string">'Luiz Eduardo'</span>{",\n  tecnologias: ["}<span className="text-code-string">'Node.js'</span>{",\n          "}<span className="text-code-string">'Express'</span>{"],\n  foco: "}<span className="text-code-string">'Automação'</span>{"\n};"}</pre>

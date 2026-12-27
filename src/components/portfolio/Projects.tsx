@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Github } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { TelegramInvite } from "@/components/portfolio/TelegramInvite";
 import apiAuthTelegramAsset from "@/assets/api-auth-telegram.png.asset.json";
 import apiAuthSite1Asset from "@/assets/api-auth-site-1.png.asset.json";
@@ -52,37 +50,31 @@ const groups: Group[] = [
   },
 ];
 
-function CardCarousel({
-  images,
-  title,
-}: {
-  images: string[];
-  title: string;
-}) {
-  const [index, setIndex] = useState(0);
-  const remaining = images.map((src, i) => ({ src, i })).filter((image) => image.i !== index);
-
+function ProjectImage({ images, title }: { images: string[]; title: string }) {
   return (
-    <div className="grid aspect-[4/3] min-w-0 grid-cols-[2fr_1fr] grid-rows-2 gap-2 bg-background p-2 md:aspect-[3/2] md:min-h-80">
-      <a href={images[index]} target="_blank" rel="noopener noreferrer" title="Abrir imagem em tela cheia" className="row-span-2 block min-h-0 min-w-0 overflow-hidden rounded-md">
-        <img src={images[index]} alt={`${title} — imagem ${index + 1}`} loading="lazy" width={992} height={672} className="h-full w-full object-cover" />
-      </a>
-      {remaining.map(({ src, i }) => (
-        <Button key={src} variant="ghost" onClick={() => setIndex(i)} aria-label={`Ampliar imagem ${i + 1} de ${title}`} className="h-full min-h-0 min-w-0 overflow-hidden rounded-md p-0 focus-visible:ring-inset">
-          <img src={src} alt={`${title} — imagem ${i + 1}`} loading="lazy" width={992} height={672} className="h-full w-full object-cover" />
-        </Button>
-      ))}
-    </div>
+    <a
+      href={images[0]}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Abrir imagem em tela cheia"
+      className="block aspect-[4/3] min-h-0 min-w-0 overflow-hidden rounded-md bg-background p-2 md:aspect-[3/2] md:min-h-80"
+    >
+      <img
+        src={images[0]}
+        alt={`${title} — imagem 1`}
+        loading="lazy"
+        width={992}
+        height={672}
+        className="h-full w-full object-cover"
+      />
+    </a>
   );
 }
 
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card grid overflow-hidden rounded-xl border border-border bg-card shadow-card md:grid-cols-[3fr_2fr]">
-      <CardCarousel
-        images={project.images}
-        title={project.title}
-      />
+      <ProjectImage images={project.images} title={project.title} />
 
       <div className="flex min-w-0 flex-col justify-center gap-2 p-5 md:p-6">
         <h4 className="text-xl font-semibold text-card-foreground">{project.title}</h4>
