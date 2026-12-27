@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { HeroIntro } from "@/components/portfolio/HeroIntro";
-
+import { Spiders } from "@/components/portfolio/Spiders";
 import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
 import { Contact } from "@/components/portfolio/Contact";
@@ -41,6 +41,7 @@ function Portfolio() {
       <Nav />
       <CodeBackground />
       <FlowLines />
+      <Spiders />
       <main className="relative z-10">
         <HeroIntro />
         <Projects />
