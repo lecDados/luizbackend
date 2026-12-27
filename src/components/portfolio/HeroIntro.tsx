@@ -4,7 +4,7 @@ export function HeroIntro() {
   return (
     <section id="hero" className="intro-section border-b border-border">
       <div className="portfolio-container">
-        <div className="intro-grid">
+        <div className="max-w-3xl">
           <div className="min-w-0">
             <p className="section-eyebrow">Back-end &amp; Automação</p>
             <h1 className="mt-6 text-5xl font-bold leading-[1.08] tracking-[-0.05em] sm:text-6xl lg:text-7xl">Luiz <span className="gradient-text">Eduardo</span><span className="mt-3 block text-3xl tracking-tight sm:text-4xl lg:text-5xl">Cardoso Pequeno</span></h1>
@@ -17,12 +17,6 @@ export function HeroIntro() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#projects" className="portfolio-button">Ver projetos <ArrowUpRight size={16} /></a>
               <a href="#contact" className="portfolio-button portfolio-button-outline">Falar comigo <ArrowUpRight size={16} /></a>
-            </div>
-          </div>
-          <div className="profile-stage">
-            <div className="hero-code-card">
-              <div className="mb-4 flex items-center justify-between border-b border-border pb-3 text-[10px] text-muted-foreground"><span>&lt;/&gt; Desenvolvedor back-end</span><span className="h-1.5 w-1.5 rounded-full bg-primary" /></div>
-              <pre className="text-[11px] leading-6"><span className="text-primary">const</span>{" desenvolvedor = {\n  nome: "}<span className="text-code-string">'Luiz Eduardo'</span>{",\n  tecnologias: ["}<span className="text-code-string">'Node.js'</span>{",\n          "}<span className="text-code-string">'Express'</span>{"],\n  foco: "}<span className="text-code-string">'Automação'</span>{"\n};"}</pre>
             </div>
           </div>
         </div>
