@@ -7,7 +7,7 @@ export function HeroIntro() {
         <div className="max-w-3xl">
           <div className="min-w-0">
             <p className="section-eyebrow">Back-end &amp; Automação</p>
-            <h1 className="mt-6 text-5xl font-bold leading-[1.08] tracking-[-0.05em] sm:text-6xl lg:text-7xl">Luiz <span className="gradient-text">Eduardo</span><span className="mt-3 block text-3xl tracking-tight sm:text-4xl lg:text-5xl">Cardoso Pequeno</span></h1>
+            <h1 className="mt-6 text-5xl font-bold leading-[1.08] tracking-[-0.05em] sm:text-6xl lg:text-7xl"><span className="gradient-text">Luiz Eduardo</span><span className="gradient-text mt-3 block text-3xl tracking-tight sm:text-4xl lg:text-5xl">Cardoso Pequeno</span></h1>
             <h2 className="mt-5 max-w-xl text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">Sites, sistemas de automação e agentes de IA</h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
               Construo produtos digitais de ponta a ponta: sites rápidos e acessíveis,
