@@ -1,4 +1,6 @@
-import { Github } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { swapFeaturedProject } from "./project-selection";
 import { TelegramInvite } from "@/components/portfolio/TelegramInvite";
 import apiAuthTelegramAsset from "@/assets/api-auth-telegram.png.asset.json";
 import apiAuthSite1Asset from "@/assets/api-auth-site-1.png.asset.json";
@@ -8,6 +10,7 @@ const apiAuthSite1 = apiAuthSite1Asset.url;
 const apiAuthSite2 = apiAuthSite2Asset.url;
 
 type Project = {
+  id: string;
   images: string[];
   title: string;
   subtitle: string;
@@ -29,6 +32,7 @@ const groups: Group[] = [
     online: true,
     projects: [
       {
+        id: "automacao-1",
         images: [apiAuthSite1, apiAuthTelegram, apiAuthSite2],
         title: "Sistema de automação",
         subtitle: "Serviço back-end",
@@ -73,8 +77,8 @@ function ProjectImage({ images, title }: { images: string[]; title: string }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project-card grid overflow-hidden rounded-xl border border-border bg-card shadow-card md:grid-cols-[3fr_2fr]">
-      <ProjectImage images={project.images} title={project.title} />
+    <article aria-label={`Projeto em destaque ${project.id.slice(-1)}`} className={`project-card grid overflow-hidden rounded-xl border border-border bg-card shadow-card ${project.images.length ? "md:grid-cols-[3fr_2fr]" : ""}`}>
+      {project.images.length > 0 && <ProjectImage images={project.images} title={project.title} />}
 
       <div className="flex min-w-0 flex-col justify-center gap-2 p-5 md:p-6">
         <h4 className="text-xl font-semibold text-card-foreground">{project.title}</h4>
@@ -97,6 +101,47 @@ function ProjectCard({ project }: { project: Project }) {
         <TelegramInvite />
       </div>
     </article>
+  );
+}
+
+function ProjectShowcase({ projects }: { projects: Project[] }) {
+  const [order, setOrder] = useState(() => projects.map((project) => project.id));
+  const featured = projects.find((project) => project.id === order[0]);
+  if (!featured) return null;
+
+  return (
+    <div className="space-y-4">
+      <div aria-live="polite" aria-atomic="true">
+        <ProjectCard project={featured} />
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Selecionar projeto em destaque">
+        {order.slice(1).map((id) => {
+          const project = projects.find((item) => item.id === id);
+          if (!project) return null;
+          return (
+            <button
+              key={project.id}
+              type="button"
+              aria-label={`Destacar projeto ${project.id.slice(-1)}: ${project.title}`}
+              onClick={() => setOrder((current) => swapFeaturedProject(current, project.id))}
+              className="project-card flex min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 text-left shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <span className="flex items-center justify-between gap-3 text-xs font-medium text-primary">
+                Projeto {project.id.slice(-1)}
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+              </span>
+              <span className="text-base font-semibold text-card-foreground">{project.title}</span>
+              <span className="text-xs font-medium text-primary">{project.subtitle}</span>
+              <span className="line-clamp-2 text-xs leading-5 text-muted-foreground">{project.description}</span>
+              <span className="mt-1 flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 3).map((tag) => <span key={tag} className="rounded-md border border-border bg-secondary px-2 py-1 text-[10px] text-muted-foreground">{tag}</span>)}
+              </span>
+              <span className="mt-auto pt-2 text-xs font-medium text-primary">Ver projeto</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -130,9 +175,10 @@ export function Projects() {
                   </span>
                 )}
               </div>
-              {group.projects.map((project) => (
-                <ProjectCard key={project.title} project={project} />
-              ))}
+              <ProjectShowcase projects={group.projects.flatMap((project) => [
+                project,
+                ...[2, 3, 4].map((number) => ({ ...project, id: `automacao-${number}`, images: [] })),
+              ])} />
             </div>
           ))}
         </div>
