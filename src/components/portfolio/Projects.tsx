@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { swapFeaturedProject } from "./project-selection";
 import { TelegramInvite } from "@/components/portfolio/TelegramInvite";
 import apiAuthTelegramAsset from "@/assets/api-auth-telegram.png.asset.json";
@@ -23,6 +23,8 @@ type Project = {
   service?: string;
   aiTools?: string[];
   telegram?: boolean;
+  test?: boolean;
+  testUrl?: string;
 };
 
 type Group = {
@@ -70,6 +72,8 @@ const barbearia: Project = {
   service: "Desenvolvimento do sistema do início ao fim: interface, back-end, banco de dados e publicação.",
   tags: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "GitHub"],
   aiTools: ["Lovable", "Claude", "ChatGPT"],
+  link: "https://github.com/lecDados/softw-barbearia001.git",
+  test: true,
 };
 
 function ProjectImage({ images, title, contain = false }: { images: string[]; title: string; contain?: boolean }) {
@@ -120,6 +124,19 @@ function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
         {project.telegram && <TelegramInvite />}
+        {project.test && (project.testUrl ? (
+          <a href={project.testUrl} target="_blank" rel="noopener noreferrer" className="portfolio-button portfolio-button-outline w-fit max-w-full">
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+            Testar sistema
+            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+          </a>
+        ) : (
+          <button type="button" disabled title="Aguardando o endereço do sistema de teste" className="portfolio-button portfolio-button-outline w-fit max-w-full cursor-not-allowed opacity-50">
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+            Testar sistema
+            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+          </button>
+        ))}
       </div>
     </article>
   );
