@@ -68,7 +68,8 @@ const barbearia: Project = {
   sold: true,
   description: "Sistema completo para barbearias, com agendamento online, gestão de clientes, serviços e profissionais.",
   service: "Desenvolvimento do sistema do início ao fim: interface, back-end, banco de dados e publicação.",
-  tags: [],
+  tags: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "GitHub"],
+  aiTools: ["Lovable", "Claude", "ChatGPT"],
 };
 
 function ProjectImage({ images, title, contain = false }: { images: string[]; title: string; contain?: boolean }) {
