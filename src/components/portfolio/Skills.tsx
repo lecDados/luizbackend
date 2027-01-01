@@ -204,7 +204,7 @@ export function Skills() {
             </h3>
             <ul className="mt-4 grid gap-3 text-sm text-muted-foreground md:grid-cols-3">
               {claudeCodeTools.map((tool) => (
-                <li key={tool} className="flex items-start gap-2 leading-6"><Sparkles size={15} className="mt-1 shrink-0 text-primary" />{tool}</li>
+                <li key={tool} className="flex items-start gap-2 leading-6"><Code2 size={15} className="mt-1 shrink-0 text-primary" aria-hidden />{tool}</li>
               ))}
             </ul>
           </div>
