@@ -83,12 +83,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Luiz Eduardo Cardoso Pequeno | Desenvolvedor back-end" },
       { property: "og:description", content: "Portfólio de Luiz Eduardo Cardoso Pequeno, desenvolvedor back-end com foco em APIs escaláveis, sistemas de autenticação, bancos de dados e arquitetura de software limpa." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Luiz Eduardo Cardoso Pequeno | Desenvolvedor back-end" },
       { name: "twitter:description", content: "Portfólio de Luiz Eduardo Cardoso Pequeno, desenvolvedor back-end com foco em APIs escaláveis, sistemas de autenticação, bancos de dados e arquitetura de software limpa." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/eyrzMGXRPcND0ZBybIysqXIxID62/social-images/social-1782765860702-luizdevbackend.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/eyrzMGXRPcND0ZBybIysqXIxID62/social-images/social-1782765860702-luizdevbackend.webp" },
+      { property: "og:image", content: "https://raw.githubusercontent.com/lecDados/luizbackend/main/public/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "627" },
+      { name: "twitter:image", content: "https://raw.githubusercontent.com/lecDados/luizbackend/main/public/og-image.jpg" },
     ],
     links: [
       {
