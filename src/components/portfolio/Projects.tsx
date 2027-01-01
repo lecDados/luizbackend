@@ -5,6 +5,7 @@ import { TelegramInvite } from "@/components/portfolio/TelegramInvite";
 import apiAuthTelegramAsset from "@/assets/api-auth-telegram.png.asset.json";
 import apiAuthSite1Asset from "@/assets/api-auth-site-1.png.asset.json";
 import apiAuthSite2Asset from "@/assets/api-auth-site-2.png.asset.json";
+import barbeariaAsset from "@/assets/gestao-barbearia.jpg.asset.json";
 const apiAuthTelegram = apiAuthTelegramAsset.url;
 const apiAuthSite1 = apiAuthSite1Asset.url;
 const apiAuthSite2 = apiAuthSite2Asset.url;
@@ -18,6 +19,10 @@ type Project = {
   tags: string[];
   accent?: "blue" | "yellow";
   link?: string;
+  sold?: boolean;
+  service?: string;
+  aiTools?: string[];
+  telegram?: boolean;
 };
 
 type Group = {
@@ -48,13 +53,25 @@ const groups: Group[] = [
           "Linux",
         ],
         accent: "blue",
+        telegram: true,
         link: "https://github.com/lecDados/automacao_anunciosMercadoLivre_telegram",
       },
     ],
   },
 ];
 
-function ProjectImage({ images, title }: { images: string[]; title: string }) {
+const barbearia: Project = {
+  id: "automacao-2",
+  images: [barbeariaAsset.url],
+  title: "Gestão de barbearia",
+  subtitle: "Full Stack",
+  sold: true,
+  description: "Sistema completo para barbearias, com agendamento online, gestão de clientes, serviços e profissionais.",
+  service: "Desenvolvimento do sistema do início ao fim: interface, back-end, banco de dados e publicação.",
+  tags: [],
+};
+
+function ProjectImage({ images, title, contain = false }: { images: string[]; title: string; contain?: boolean }) {
   return (
     <a
       href={images[0]}
@@ -69,7 +86,7 @@ function ProjectImage({ images, title }: { images: string[]; title: string }) {
         loading="lazy"
         width={992}
         height={672}
-        className="h-full w-full object-cover"
+        className={`h-full w-full ${contain ? "object-contain" : "object-cover"}`}
       />
     </a>
   );
@@ -78,15 +95,18 @@ function ProjectImage({ images, title }: { images: string[]; title: string }) {
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article aria-label={`Projeto em destaque ${project.id.slice(-1)}`} className={`project-card grid overflow-hidden rounded-xl border border-border bg-card shadow-card ${project.images.length ? "md:grid-cols-[3fr_2fr]" : ""}`}>
-      {project.images.length > 0 && <ProjectImage images={project.images} title={project.title} />}
+      {project.images.length > 0 && <ProjectImage images={project.images} title={project.title} contain={project.sold} />}
 
       <div className="flex min-w-0 flex-col justify-center gap-2 p-5 md:p-6">
+        {project.sold && <span className="w-fit rounded-full bg-terminal-yellow px-3 py-1 text-xs font-bold tracking-wider text-background">VENDIDO</span>}
         <h4 className="text-xl font-semibold text-card-foreground">{project.title}</h4>
-        <p className="text-sm font-medium text-primary">{project.subtitle}</p>
+        <p className={`text-sm font-medium text-primary ${project.sold ? "w-fit rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1" : ""}`}>{project.subtitle}</p>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">{project.description}</p>
+        {project.service && <div className="mt-2 text-sm leading-6"><p className="font-semibold text-card-foreground">Serviço prestado</p><p className="mt-1 text-muted-foreground">{project.service}</p></div>}
         <ul className="mt-3 flex flex-wrap gap-2">
           {project.tags.map((tag) => <li key={tag} className="rounded-md border border-border bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground">{tag}</li>)}
         </ul>
+        {project.aiTools && <div className="mt-2"><p className="text-xs font-semibold text-card-foreground">IA utilizada</p><ul className="mt-2 flex flex-wrap gap-2">{project.aiTools.map((tool) => <li key={tool} className="rounded-md border border-border bg-secondary px-2.5 py-1 text-[11px] text-muted-foreground">{tool}</li>)}</ul></div>}
         {project.link && (
           <a
             href={project.link}
@@ -98,7 +118,7 @@ function ProjectCard({ project }: { project: Project }) {
             Ver no GitHub
           </a>
         )}
-        <TelegramInvite />
+        {project.telegram && <TelegramInvite />}
       </div>
     </article>
   );
@@ -130,6 +150,7 @@ function ProjectShowcase({ projects }: { projects: Project[] }) {
                 Projeto {project.id.slice(-1)}
                 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
               </span>
+              {project.sold && <span className="w-fit rounded-full bg-terminal-yellow px-2.5 py-1 text-[10px] font-bold tracking-wider text-background">VENDIDO</span>}
               <span className="text-base font-semibold text-card-foreground">{project.title}</span>
               <span className="text-xs font-medium text-primary">{project.subtitle}</span>
               <span className="line-clamp-2 text-xs leading-5 text-muted-foreground">{project.description}</span>
@@ -177,7 +198,8 @@ export function Projects() {
               </div>
               <ProjectShowcase projects={group.projects.flatMap((project) => [
                 project,
-                ...[2, 3, 4].map((number) => ({ ...project, id: `automacao-${number}`, images: [] })),
+                barbearia,
+                ...[3, 4].map((number) => ({ ...project, id: `automacao-${number}`, images: [] })),
               ])} />
             </div>
           ))}
